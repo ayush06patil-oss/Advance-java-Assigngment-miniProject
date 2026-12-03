@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Exercise 6 - Student Registration</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <h2>Student Registration</h2>
+    <form id="form">
+        <input type="text" id="name" placeholder="Enter name"><br><br>
+        <input type="text" id="email" placeholder="Enter email"><br><br>
+        <button type="submit">Register</button>
+    </form>
+    <p id="message"></p>
+
+    <script>
+        $(document).ready(function() {
+            $("#form").submit(function(event) {
+                event.preventDefault();
+
+                let name = $("#name").val().trim();
+                let email = $("#email").val().trim();
+
+                if (name == "" || !email.includes("@") || !email.includes(".")) {
+                    $("#message").css("color", "red").text("Enter valid details");
+                } else {
+                    $("#message").css("color", "green").text("Registration successful");
+                }
+            });
+        });
+    </script>
+</body>
+</html>

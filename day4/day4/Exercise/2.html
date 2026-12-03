@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Exercise 2 - Image Gallery Effects</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <h2>Image Gallery</h2>
+    <button id="fade">Fade Image</button>
+    <button id="slide">Slide Image</button>
+    <br><br>
+    <img id="photo" src="https://picsum.photos/300/200" alt="Sample image">
+
+    <script>
+        $(document).ready(function() {
+            $("#fade").click(function() {
+                $("#photo").fadeToggle();
+            });
+
+            $("#slide").click(function() {
+                $("#photo").slideToggle();
+            });
+        });
+    </script>
+</body>
+</html>

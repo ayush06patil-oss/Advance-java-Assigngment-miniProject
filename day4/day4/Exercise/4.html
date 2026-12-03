@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Exercise 4 - DOM Traversing</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <h2>Student List</h2>
+    <ul>
+        <li>Rahul</li>
+        <li id="selected">Priya</li>
+        <li>Amit</li>
+    </ul>
+    <button id="parent">Highlight Parent</button>
+    <button id="siblings">Highlight Siblings</button>
+
+    <script>
+        $(document).ready(function() {
+            $("#parent").click(function() {
+                $("#selected").parent().css("border", "2px solid red");
+            });
+
+            $("#siblings").click(function() {
+                $("#selected").siblings().css("background", "yellow");
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Exercise 5 - AJAX Employee Details</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <h2>Employee Details</h2>
+    <button id="load">Load Employee</button>
+    <div id="details"></div>
+
+    <script>
+        $(document).ready(function() {
+            $("#load").click(function() {
+                $.get("https://jsonplaceholder.typicode.com/users/1", function(data) {
+                    $("#details").html(
+                        "<p>Name: " + data.name + "</p>" +
+                        "<p>Email: " + data.email + "</p>"
+                    );
+                });
+            });
+        });
+    </script>
+</body>
+</html>

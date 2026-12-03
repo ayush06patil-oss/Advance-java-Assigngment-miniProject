@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Exercise 1 - Selectors and Events</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <h2 id="heading">Welcome to jQuery</h2>
+    <button id="change">Change Colour</button>
+
+    <script>
+        $(document).ready(function() {
+            $("#change").click(function() {
+                $("#heading").css("color", "red");
+            });
+        });
+    </script>
+</body>
+</html>

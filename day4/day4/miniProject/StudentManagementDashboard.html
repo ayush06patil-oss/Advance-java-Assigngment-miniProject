@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management Dashboard</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Student Management Dashboard</h1>
+        <p class="subtitle">Add, view and manage student records</p>
+
+        <form id="studentForm">
+            <input type="text" id="name" placeholder="Enter student name">
+            <input type="text" id="email" placeholder="Enter student email">
+            <button type="submit">Add Student</button>
+        </form>
+
+        <p id="message"></p>
+
+        <button class="toggle-button" id="toggle">Hide / Show Students</button>
+
+        <h2>Student Records</h2>
+        <ul id="studentList">
+            <li class="empty" id="emptyMessage">No student records yet.</li>
+        </ul>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            // Validate the form and add a student
+            $("#studentForm").submit(function(event) {
+                event.preventDefault();
+
+                let name = $("#name").val().trim();
+                let email = $("#email").val().trim();
+                let pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                if (name === "" || !pattern.test(email)) {
+                    $("#message").css("color", "red")
+                        .text("Please enter a name and valid email address.");
+                    return;
+                }
+
+                $("#emptyMessage").remove();
+
+                let item = $("<li>");
+                let details = $("<span>")
+                    .addClass("student-details")
+                    .text(name + " - " + email);
+
+                let deleteButton = $("<button>")
+                    .text("Delete")
+                    .addClass("delete");
+
+                item.append(details, deleteButton);
+                $("#studentList").append(item);
+
+                $("#message").css("color", "green")
+                    .text("Student added successfully!");
+
+                $("#studentForm")[0].reset();
+            });
+
+            // Delete a student record using event delegation
+            $("#studentList").on("click", ".delete", function() {
+                $(this).closest("li").fadeOut(300, function() {
+                    $(this).remove();
+
+                    if ($("#studentList li").length === 0) {
+                        $("#studentList").append(
+                            '<li class="empty" id="emptyMessage">No student records yet.</li>'
+                        );
+                    }
+                });
+            });
+
+            // Hide or show the student list
+            $("#toggle").click(function() {
+                $("#studentList").slideToggle(300);
+            });
+        });
+    </script>
+</body>
+</html>

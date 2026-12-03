@@ -1,0 +1,130 @@
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f2f5fa;
+            color: #243047;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 850px;
+            margin: 45px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2457a7;
+            margin-top: 0;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #68758a;
+            margin-bottom: 25px;
+        }
+
+        form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        input {
+            flex: 1;
+            min-width: 190px;
+            padding: 12px;
+            border: 1px solid #ccd4e0;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button {
+            border: none;
+            border-radius: 6px;
+            padding: 11px 16px;
+            background: #2864b4;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background: #194b91;
+        }
+
+        .toggle-button {
+            background: #64748b;
+            margin: 12px 0 18px;
+        }
+
+        #message {
+            min-height: 20px;
+            font-weight: bold;
+        }
+
+        h2 {
+            color: #33445f;
+            border-bottom: 1px solid #e4e9f0;
+            padding-bottom: 10px;
+        }
+
+        #studentList {
+            list-style: none;
+            padding: 0;
+        }
+
+        #studentList li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 13px;
+            margin: 9px 0;
+            background: #f4f7fc;
+            border: 1px solid #e1e8f2;
+            border-radius: 7px;
+        }
+
+        .student-details {
+            overflow-wrap: anywhere;
+        }
+
+        .delete {
+            background: #d64545;
+            flex-shrink: 0;
+        }
+
+        .delete:hover {
+            background: #ad2929;
+        }
+
+        .empty {
+            color: #7b8798;
+            text-align: center;
+            padding: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: 94%;
+                margin: 20px auto;
+                padding: 20px;
+            }
+
+            form {
+                flex-direction: column;
+            }
+
+            input, form button {
+                width: 100%;
+            }
+        }

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Exercise 7 - Product Listing</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <h2>Product List</h2>
+    <button id="load">Load Products</button>
+    <div id="products"></div>
+
+    <script>
+        $(document).ready(function() {
+            $("#load").click(function() {
+                $.get("https://fakestoreapi.com/products?limit=5", function(data) {
+                    $("#products").empty();
+
+                    $.each(data, function(index, product) {
+                        $("#products").append(
+                            "<p>" + product.title + " - $" + product.price + "</p>"
+                        );
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
