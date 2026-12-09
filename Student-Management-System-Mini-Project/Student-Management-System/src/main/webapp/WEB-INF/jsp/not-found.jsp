@@ -1,0 +1,1 @@
+<%@ page contentType="text/html;charset=UTF-8" %><!DOCTYPE html><html><head><title>Not found</title></head><body><h1>404 - Page not found</h1><a href="${pageContext.request.contextPath}/students">Go to dashboard</a></body></html>

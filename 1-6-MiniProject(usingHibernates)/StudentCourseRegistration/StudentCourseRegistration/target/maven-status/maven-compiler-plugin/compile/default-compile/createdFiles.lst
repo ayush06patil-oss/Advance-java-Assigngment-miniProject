@@ -1,0 +1,16 @@
+com\college\filter\AuthenticationFilter.class
+com\college\util\HibernateUtil.class
+com\college\servlet\AdminServlet.class
+com\college\dao\StudentDAO.class
+com\college\servlet\LoginServlet.class
+com\college\model\Registration.class
+com\college\servlet\MyCoursesServlet.class
+com\college\util\PasswordUtil.class
+com\college\model\Course.class
+com\college\dao\CourseDAO.class
+com\college\model\Student.class
+com\college\servlet\CourseServlet.class
+com\college\servlet\LogoutServlet.class
+com\college\model\RegistrationReport.class
+com\college\dao\RegistrationDAO.class
+com\college\servlet\RegisterServlet.class
